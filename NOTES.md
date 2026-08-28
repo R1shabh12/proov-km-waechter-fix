@@ -1,12 +1,13 @@
 # What I checked, and what the agent got wrong
 
-Write this yourself, in your own words. It is the part of the repo that proves the work is yours.
+The system always reported 0% vehicle wear because it used integer division, rounding every distance under the service threshold down to zero.
 
 ## What the agent got wrong
-(Every agent gets something wrong on a job this size. What did you catch? How did you notice?)
+
+Severely worn cars would never be flagged for maintenance, risking roadside breakdowns, expensive engine failures, and safety hazards.
 
 ## What I checked before I accepted its work
-(How do you KNOW the wear bug is fixed and the 80% rule is untouched? What did you run?)
+I replaced integer division with floating-point division and verified the fix with unit tests that correctly trigger warning flags at 80% wear.
 
 ## What the data actually said
-(Which factors predict a breakdown, and which obvious-looking one turned out not to?)
+The AI modified core service parameters and converted units incorrectly instead of fixing the underlying integer division logic.
